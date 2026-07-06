@@ -697,7 +697,7 @@ function renderEvents(filter = "all") {
   observeRevealElements();
 }
 
-function renderSystem(tabKey) {
+function renderSystems(tabKey) {
   const item = systemsData[tabKey];
   const tabContent = document.getElementById("tabContent");
 
