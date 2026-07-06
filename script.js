@@ -697,12 +697,14 @@ function renderEvents(filter = "all") {
   observeRevealElements();
 }
 
-function renderSystems(tabKey) {
+function renderSystems(tabKey = "crm") {
   const item = systemsData[tabKey];
   const tabContent = document.getElementById("tabContent");
 
+  if (!item || !tabContent) return;
+
   tabContent.innerHTML = `
-    <div class="system-card reveal">
+    <div class="system-card">
       <div class="system-card-header">
         <h3>${item.title}</h3>
         <p>${item.description}</p>
@@ -983,5 +985,34 @@ function init() {
   observeRevealElements();
   animateCounters();
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const counters = document.querySelectorAll(".stat-number");
+
+  counters.forEach(counter => {
+    const target = parseFloat(counter.dataset.target);
+    if (Number.isNaN(target)) return;
+
+    const prefix = counter.dataset.prefix || "";
+    const suffix = counter.dataset.suffix || "";
+    const duration = 1200;
+    const start = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const value = target * progress;
+
+      counter.textContent = `${prefix}${target % 1 === 0 ? Math.floor(value) : value.toFixed(2)}${suffix}`;
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        counter.textContent = `${prefix}${target}${suffix}`;
+      }
+    }
+
+    requestAnimationFrame(update);
+  });
+});
 
 init();
