@@ -544,12 +544,84 @@ const events = [
   }
 ];
 
-const systems = {
-  crm: ["Salesforce", "Sales Cloud", "Service Cloud", "Marketing Cloud", "Pardot", "HubSpot", "Zoho", "Bigin"],
-  automation: ["Make", "Zapier", "AI-assisted workflows", "Lifecycle messaging", "Process automation", "SOP systems"],
-  analytics: ["KPI Dashboards", "Executive Reporting", "QBR Reporting", "Google Analytics", "Google Search Console", "Revenue Reports"],
-  commerce: ["Prosperna", "Shopify", "WooCommerce", "Wix", "Online Ordering", "E-commerce GMV"],
-  collab: ["Jira", "ClickUp", "Slack", "Notion", "Google Workspace", "Stakeholder Workshops"]
+const systemsData = {
+  crm: {
+    title: "CRM & Revenue Systems",
+    tools: ["Salesforce", "Sales Cloud", "Service Cloud", "Marketing Cloud", "Pardot", "HubSpot", "Zoho/Bigin"],
+    description:
+      "I use CRM systems to manage pipelines, customer records, onboarding progress, account health, revenue visibility, follow-ups, QBR preparation, stakeholder notes, and expansion opportunities.",
+    useCases: [
+      "Built and supported Salesforce environments for enterprise CRM transformation projects.",
+      "Used CRM data to track accounts, customer lifecycle stages, risks, renewals, and upsell opportunities.",
+      "Improved reporting visibility for sales, customer success, and leadership teams.",
+      "Supported workflow redesign across onboarding, service requests, customer support, and account management."
+    ]
+  },
+
+  automation: {
+    title: "Automation & AI Workflow Tools",
+    tools: ["Make", "Zapier", "ChatGPT", "AI-assisted workflow tools"],
+    description:
+      "I use automation and AI tools to speed up repeatable work, improve documentation, support sales execution, create enablement materials, and build cleaner internal processes.",
+    useCases: [
+      "Created AI-assisted onboarding guides, objection-handling scripts, reactivation messages, and customer enablement materials.",
+      "Mapped workflows for CRM automation, lifecycle follow-ups, and internal handoffs.",
+      "Used automation thinking to reduce manual work across reporting, follow-ups, and documentation.",
+      "Built faster SOPs, playbooks, and internal process guides for sales and customer success teams."
+    ]
+  },
+
+  analytics: {
+    title: "Analytics & Reporting",
+    tools: ["Google Analytics 4", "Google Search Console", "Excel", "Google Sheets", "CRM Dashboards"],
+    description:
+      "I use analytics tools to understand customer behavior, track performance, monitor business health, prepare reports, and find where revenue or adoption is leaking.",
+    useCases: [
+      "Prepared reports for customer success reviews, QBRs, account performance, and executive updates.",
+      "Used GA4 and Google Search Console for website visibility, SEO checks, customer journey analysis, and digital performance tracking.",
+      "Built spreadsheet-based trackers for accounts, renewals, sales activity, onboarding, and implementation progress.",
+      "Used dashboards to monitor pipeline, revenue, churn risk, adoption, and customer health."
+    ]
+  },
+
+  commerce: {
+    title: "E-commerce & Web Platforms",
+    tools: ["Shopify", "WooCommerce", "WordPress", "Wix", "Prosperna Platform"],
+    description:
+      "I use e-commerce and web platforms to support online selling, improve storefront operations, fix customer journey issues, and help businesses convert traffic into revenue.",
+    useCases: [
+      "Supported e-commerce businesses with store setup, product management, checkout flows, payment setup, and order journeys.",
+      "Helped enable ₱15.47M+ in e-commerce GMV across supported businesses.",
+      "Worked with hospitality, retail, F&B, and service businesses on digital storefronts and customer experience improvements.",
+      "Supported website updates, SEO setup, product visibility, customer journey fixes, and platform adoption."
+    ]
+  },
+
+  accounting: {
+    title: "Accounting, Tax & Payment Tools",
+    tools: ["Xero", "JuanTax", "Beppo", "Xendit", "PayMongo"],
+    description:
+      "I have exposure to accounting, tax, and payment tools through finance-adjacent customer operations, payment setup, transaction workflows, and client support.",
+    useCases: [
+      "Used Xero exposure to understand accounting-related workflows and client-side finance operations.",
+      "Used JuanTax and Beppo exposure for tax, bookkeeping, and compliance-related workflows.",
+      "Worked with Xendit and PayMongo in payment gateway coordination, payment processing, and transaction-related customer concerns.",
+      "Supported billing-adjacent checks, payment setup issues, transaction workflows, and customer-facing finance escalations."
+    ]
+  },
+
+  collab: {
+    title: "Project & Collaboration Tools",
+    tools: ["Jira", "ClickUp", "Slack", "Notion", "Google Workspace"],
+    description:
+      "I use collaboration tools to manage projects, track implementation work, coordinate with teams, document requirements, and keep stakeholders aligned.",
+    useCases: [
+      "Managed UAT, implementation timelines, requirements, client requests, and project updates.",
+      "Coordinated with product, engineering, sales, customer success, operations, and leadership teams.",
+      "Used Jira and ClickUp to track tasks, bugs, blockers, and delivery progress.",
+      "Used Slack, Notion, and Google Workspace for documentation, stakeholder updates, meeting notes, and internal alignment."
+    ]
+  }
 };
 
 const projectGrid = document.getElementById("projectGrid");
@@ -625,10 +697,27 @@ function renderEvents(filter = "all") {
   observeRevealElements();
 }
 
-function renderSystems(tab = "crm") {
+function renderSystem(tabKey) {
+  const item = systemsData[tabKey];
+  const tabContent = document.getElementById("tabContent");
+
   tabContent.innerHTML = `
-    <div class="tool-grid">
-      ${systems[tab].map(tool => `<div class="tool-pill">${tool}</div>`).join("")}
+    <div class="system-card reveal">
+      <div class="system-card-header">
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+      </div>
+
+      <div class="tool-tags">
+        ${item.tools.map(tool => `<span>${tool}</span>`).join("")}
+      </div>
+
+      <div class="system-use-cases">
+        <h4>How I used these tools</h4>
+        <ul>
+          ${item.useCases.map(useCase => `<li>${useCase}</li>`).join("")}
+        </ul>
+      </div>
     </div>
   `;
 }
