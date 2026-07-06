@@ -1187,3 +1187,52 @@ p {
     padding: 24px;
   }
 }
+.system-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.system-card-header h3 {
+  margin-bottom: 10px;
+}
+
+.system-card-header p {
+  max-width: 850px;
+  opacity: 0.85;
+  line-height: 1.7;
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.tool-tags span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
+}
+
+.system-use-cases {
+  margin-top: 20px;
+}
+
+.system-use-cases h4 {
+  margin-bottom: 12px;
+}
+
+.system-use-cases ul {
+  padding-left: 20px;
+}
+
+.system-use-cases li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
