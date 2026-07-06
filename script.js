@@ -925,50 +925,41 @@ function observeRevealElements() {
 }
 
 function animateCounters() {
-  const metricNumbers = document.querySelectorAll(".metric-card strong");
+  const metricNumbers = document.querySelectorAll(".metric-card strong, .stat-number");
 
-  const counterObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
+  metricNumbers.forEach(element => {
+    const rawTarget = element.dataset.count || element.dataset.target;
+    const target = Number(rawTarget);
 
-        const element = entry.target;
-        const target = Number(element.dataset.count);
-        const prefix = element.dataset.prefix || "";
-        const suffix = element.dataset.suffix || "";
-        const duration = 1300;
-        const startTime = performance.now();
+    if (Number.isNaN(target)) return;
 
-        function updateCounter(currentTime) {
-          const elapsedTime = currentTime - startTime;
-          const progress = Math.min(elapsedTime / duration, 1);
-          const easedProgress = 1 - Math.pow(1 - progress, 3);
-          const currentValue = target * easedProgress;
+    const prefix = element.dataset.prefix || "";
+    const suffix = element.dataset.suffix || "";
+    const duration = 1300;
+    const startTime = performance.now();
 
-          const formattedValue =
-            target % 1 === 0
-              ? Math.round(currentValue)
-              : currentValue.toFixed(2).replace(/\.00$/, "");
+    function updateCounter(currentTime) {
+      const elapsedTime = currentTime - startTime;
+      const progress = Math.min(elapsedTime / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const currentValue = target * easedProgress;
 
-          element.textContent = `${prefix}${formattedValue}${suffix}`;
+      const formattedValue =
+        target % 1 === 0
+          ? Math.round(currentValue)
+          : currentValue.toFixed(2).replace(/\.00$/, "");
 
-          if (progress < 1) {
-            requestAnimationFrame(updateCounter);
-          } else {
-            element.textContent = `${prefix}${target}${suffix}`;
-          }
-        }
+      element.textContent = `${prefix}${formattedValue}${suffix}`;
 
+      if (progress < 1) {
         requestAnimationFrame(updateCounter);
-        counterObserver.unobserve(element);
-      });
-    },
-    {
-      threshold: 0.5
+      } else {
+        element.textContent = `${prefix}${target}${suffix}`;
+      }
     }
-  );
 
-  metricNumbers.forEach(number => counterObserver.observe(number));
+    requestAnimationFrame(updateCounter);
+  });
 }
 
 function init() {
@@ -986,33 +977,4 @@ function init() {
   animateCounters();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const counters = document.querySelectorAll(".stat-number");
-
-  counters.forEach(counter => {
-    const target = parseFloat(counter.dataset.target);
-    if (Number.isNaN(target)) return;
-
-    const prefix = counter.dataset.prefix || "";
-    const suffix = counter.dataset.suffix || "";
-    const duration = 1200;
-    const start = performance.now();
-
-    function update(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const value = target * progress;
-
-      counter.textContent = `${prefix}${target % 1 === 0 ? Math.floor(value) : value.toFixed(2)}${suffix}`;
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        counter.textContent = `${prefix}${target}${suffix}`;
-      }
-    }
-
-    requestAnimationFrame(update);
-  });
-});
-
-init();
+document.addEventListener("DOMContentLoaded", init);
