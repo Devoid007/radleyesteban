@@ -266,7 +266,7 @@ const projects = [
     tag: "Healthcare / Lifecycle Revenue",
     image: "assets/projects/Radley GoRocky.jpeg",
     description:
-      "Built customer lifecycle, sales enablement, reactivation, and AI-assisted workflows that contributed to direct revenue growth.",
+      "Mar 2025 – Sep 2026. Built customer lifecycle, sales enablement, reactivation, and AI-assisted workflows that contributed to direct revenue growth.",
     results: ["₱3.7M+ revenue", "~50% repeat growth", "AI workflows"],
     problem:
       "The business needed stronger reactivation, lifecycle messaging, sales enablement, and customer trust-building processes.",
